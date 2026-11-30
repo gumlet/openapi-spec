@@ -972,10 +972,6 @@
                     "type": "boolean",
                     "description": "Creates `MP4` version for download purpose in case of `MPEG-DASH` or `HLS` delivery format. **Default: `false`**"
                   },
-                  "per_title_encoding": {
-                    "type": "boolean",
-                    "description": "Gumlet analyzes each input video on a wide range of visual aspects. Based on the analysis, it chooses a unique set of transcoding options for processing the video. This ensures that the output video is of optimal size and best quality. **Default: `true`**"
-                  },
                   "process_low_resolution_input": {
                     "type": "boolean",
                     "description": "Currently, the minimum supported frame size is `57600` (`240x240`) pixels for `HLS/DASH` and `21025` (`145x145`) pixels for `MP4` format. However, enabling this flag will allow Gumlet to simply put your video asset into the specified delivery format without transcoding and optimization. Enabling this flag will cause any kind of specified video transformation to be ignored if you input video asset frame size is lower than the minimum supported frame size for the specified format. **Default: `false`**"
@@ -1073,7 +1069,6 @@
                   "additional_tracks",
                   "generate_subtitles",
                   "mp4_access",
-                  "per_title_encoding",
                   "process_low_resolution_input",
                   "audio_only",
                   "enable_drm",
@@ -1700,7 +1695,8 @@
                     "type": "object",
                     "description": "Add your metadata you want to associate with this asset.<br/> Example: <br/> <code>  {  \"internal_video_id\" : \"123Abc\"  }  </code>",
                     "additionalProperties": {},
-                    "properties": {}
+                    "properties": {},
+                    "x-apidog-orders": []
                   },
                   "width": {
                     "type": "string",
@@ -1738,7 +1734,13 @@
                         "type": "string",
                         "description": "Height of the cropping area in pixels."
                       }
-                    }
+                    },
+                    "x-apidog-orders": [
+                      "horizontal_margin",
+                      "vertical_margin",
+                      "width",
+                      "height"
+                    ]
                   },
                   "pad": {
                     "type": "object",
@@ -1764,7 +1766,14 @@
                         "type": "string",
                         "description": "Color of padding area. **Default: `black`**"
                       }
-                    }
+                    },
+                    "x-apidog-orders": [
+                      "top",
+                      "left",
+                      "bottom",
+                      "right",
+                      "color"
+                    ]
                   },
                   "trim": {
                     "type": "object",
@@ -1789,7 +1798,12 @@
                         "description": "Duration can be used in conjunction with `start_offset` parameter, can be specified in number of seconds.",
                         "format": "float"
                       }
-                    }
+                    },
+                    "x-apidog-orders": [
+                      "start_offset",
+                      "end_offset",
+                      "duration"
+                    ]
                   },
                   "image_overlay": {
                     "type": "object",
@@ -1826,7 +1840,16 @@
                         "type": "string",
                         "description": "Height of the overlaid image. **Default: `image height`**"
                       }
-                    }
+                    },
+                    "x-apidog-orders": [
+                      "url",
+                      "horizontal_margin",
+                      "vertical_margin",
+                      "horizontal_align",
+                      "vertical_align",
+                      "width",
+                      "height"
+                    ]
                   },
                   "text_overlay": {
                     "type": "object",
@@ -1887,7 +1910,22 @@
                         "type": "string",
                         "description": "Padding between the box border and the text can be specified with this parameter in pixels. **Default: `0`**"
                       }
-                    }
+                    },
+                    "x-apidog-orders": [
+                      "text",
+                      "horizontal_align",
+                      "vertical_align",
+                      "horizontal_margin",
+                      "vertical_margin",
+                      "color",
+                      "font",
+                      "font_size",
+                      "opacity",
+                      "box",
+                      "box_color",
+                      "box_opacity",
+                      "box_border"
+                    ]
                   },
                   "animated_gif": {
                     "type": "object",
@@ -1913,7 +1951,14 @@
                         "type": "string",
                         "description": "The frame rate of the generated GIF. Defaults to `15` fps. Max `30` fps."
                       }
-                    }
+                    },
+                    "x-apidog-orders": [
+                      "start_offset",
+                      "end_offset",
+                      "width",
+                      "height",
+                      "fps"
+                    ]
                   },
                   "additional_tracks": {
                     "type": "array",
@@ -1942,7 +1987,13 @@
                           "type": "string",
                           "description": "The name of the track containing a human-readable description."
                         }
-                      }
+                      },
+                      "x-apidog-orders": [
+                        "url",
+                        "type",
+                        "language_code",
+                        "name"
+                      ]
                     }
                   },
                   "generate_subtitles": {
@@ -1957,15 +2008,15 @@
                         "type": "string",
                         "description": "Comma separated string of language codes for which subtitle needs to be generated. Maximum four language codes are allowed."
                       }
-                    }
+                    },
+                    "x-apidog-orders": [
+                      "audio_language",
+                      "subtitle_languages"
+                    ]
                   },
                   "mp4_access": {
                     "type": "boolean",
                     "description": "Creates `MP4` version for download purpose in case of `MPEG-DASH` or `HLS` delivery format. **Default: `false`**"
-                  },
-                  "per_title_encoding": {
-                    "type": "boolean",
-                    "description": "Gumlet analyzes each input video on a wide range of visual aspects. Based on the analysis, it chooses a unique set of transcoding options for processing the video. This ensures that the output video is of optimal size and best quality. **Default: `true`**"
                   },
                   "process_low_resolution_input": {
                     "type": "boolean",
@@ -2017,7 +2068,17 @@
                           "description": "number of pixels from right",
                           "format": "int32"
                         }
-                      }
+                      },
+                      "x-apidog-orders": [
+                        "text",
+                        "url",
+                        "start_time",
+                        "end_time",
+                        "font_color",
+                        "background_color",
+                        "position_from_top",
+                        "position_from_right"
+                      ]
                     }
                   },
                   "playlist_id": {
@@ -2035,7 +2096,35 @@
                       "646df1c9173a4a2fcac180b4"
                     ]
                   }
-                }
+                },
+                "x-apidog-orders": [
+                  "collection_id",
+                  "profile_id",
+                  "format",
+                  "tag",
+                  "title",
+                  "description",
+                  "metadata",
+                  "width",
+                  "height",
+                  "resolution",
+                  "crop",
+                  "pad",
+                  "trim",
+                  "image_overlay",
+                  "text_overlay",
+                  "animated_gif",
+                  "additional_tracks",
+                  "generate_subtitles",
+                  "mp4_access",
+                  "process_low_resolution_input",
+                  "audio_only",
+                  "enable_drm",
+                  "call_to_actions",
+                  "playlist_id",
+                  "folder",
+                  "workspace_id"
+                ]
               },
               "examples": {
                 "Simple Example": {
@@ -6460,7 +6549,13 @@
                         "type": "string",
                         "description": "Height of the cropping area in pixels."
                       }
-                    }
+                    },
+                    "x-apidog-orders": [
+                      "horizontal_margin",
+                      "vertical_margin",
+                      "width",
+                      "height"
+                    ]
                   },
                   "pad": {
                     "type": "object",
@@ -6486,7 +6581,14 @@
                         "type": "string",
                         "description": "Color of padding area. **Default: `black`**"
                       }
-                    }
+                    },
+                    "x-apidog-orders": [
+                      "top",
+                      "left",
+                      "bottom",
+                      "right",
+                      "color"
+                    ]
                   },
                   "trim": {
                     "type": "object",
@@ -6511,7 +6613,12 @@
                         "description": "Duration can be used in conjunction with `start_offset` parameter, can be specified in number of seconds.",
                         "format": "float"
                       }
-                    }
+                    },
+                    "x-apidog-orders": [
+                      "start_offset",
+                      "end_offset",
+                      "duration"
+                    ]
                   },
                   "image_overlay": {
                     "type": "object",
@@ -6548,7 +6655,16 @@
                         "type": "string",
                         "description": "Height of the overlaid image. **Default: `image height`**"
                       }
-                    }
+                    },
+                    "x-apidog-orders": [
+                      "url",
+                      "horizontal_margin",
+                      "vertical_margin",
+                      "horizontal_align",
+                      "vertical_align",
+                      "width",
+                      "height"
+                    ]
                   },
                   "text_overlay": {
                     "type": "object",
@@ -6609,7 +6725,22 @@
                         "type": "string",
                         "description": "Padding between the box border and the text can be specified with this parameter in pixels. **Default: `0`**"
                       }
-                    }
+                    },
+                    "x-apidog-orders": [
+                      "text",
+                      "horizontal_align",
+                      "vertical_align",
+                      "horizontal_margin",
+                      "vertical_margin",
+                      "color",
+                      "font",
+                      "font_size",
+                      "opacity",
+                      "box",
+                      "box_color",
+                      "box_opacity",
+                      "box_border"
+                    ]
                   },
                   "animated_gif": {
                     "type": "object",
@@ -6635,7 +6766,14 @@
                         "type": "string",
                         "description": "The frame rate of the generated GIF. Defaults to `15` fps. Max `30` fps."
                       }
-                    }
+                    },
+                    "x-apidog-orders": [
+                      "start_offset",
+                      "end_offset",
+                      "width",
+                      "height",
+                      "fps"
+                    ]
                   },
                   "generate_subtitles": {
                     "type": "object",
@@ -6645,7 +6783,10 @@
                         "type": "string",
                         "description": "Array of string of language codes for which subtitle needs to be generated. Maximum four language codes are allowed."
                       }
-                    }
+                    },
+                    "x-apidog-orders": [
+                      "subtitle_languages"
+                    ]
                   },
                   "transcribe": {
                     "type": "boolean",
@@ -6655,10 +6796,6 @@
                   "mp4_access": {
                     "type": "boolean",
                     "description": "Creates `mp4` version for download purpose in case of `MPEG-DASH` or `HLS` delivery format. **Default: `false`**"
-                  },
-                  "per_title_encoding": {
-                    "type": "boolean",
-                    "description": "Gumlet analyzes each input video on a wide range of visual aspects. Based on the analysis, it chooses a unique set of transcoding options for processing the video. This ensures that the output video is of optimal size and best quality. **Default: `true`**"
                   },
                   "process_low_resolution_input": {
                     "type": "boolean",
@@ -6672,7 +6809,26 @@
                     "type": "boolean",
                     "description": "Enable DRM encryption for transcoded videos. Gumlet supports Widevine and FairPlay DRMs."
                   }
-                }
+                },
+                "x-apidog-orders": [
+                  "name",
+                  "format",
+                  "width",
+                  "height",
+                  "resolution",
+                  "crop",
+                  "pad",
+                  "trim",
+                  "image_overlay",
+                  "text_overlay",
+                  "animated_gif",
+                  "generate_subtitles",
+                  "transcribe",
+                  "mp4_access",
+                  "process_low_resolution_input",
+                  "audio_only",
+                  "enable_drm"
+                ]
               }
             }
           }
@@ -7157,78 +7313,112 @@
                         "properties": {
                           "profile_id": {
                             "type": "string",
-                            "example": "61921fb10822a81d955d1730"
+                            "examples": [
+                              "61921fb10822a81d955d1730"
+                            ]
                           },
                           "name": {
                             "type": "string",
-                            "example": "Gumlet-Profile-1"
+                            "examples": [
+                              "Gumlet-Profile-1"
+                            ]
                           },
                           "transformations": {
                             "type": "object",
                             "properties": {
                               "format": {
                                 "type": "string",
-                                "example": "hls"
+                                "examples": [
+                                  "hls"
+                                ]
                               },
                               "audio_codec": {
                                 "type": "array",
                                 "items": {
                                   "type": "string",
-                                  "example": "aac"
+                                  "examples": [
+                                    "aac"
+                                  ]
                                 }
                               },
                               "video_codec": {
                                 "type": "array",
                                 "items": {
                                   "type": "string",
-                                  "example": "libx264"
+                                  "examples": [
+                                    "libx264"
+                                  ]
                                 }
                               },
                               "thumbnail": {
                                 "type": "array",
                                 "items": {
                                   "type": "string",
-                                  "example": "auto"
+                                  "examples": [
+                                    "auto"
+                                  ]
                                 }
                               },
                               "thumbnail_format": {
                                 "type": "string",
-                                "example": "png"
+                                "examples": [
+                                  "png"
+                                ]
                               },
                               "mp4_access": {
                                 "type": "boolean",
-                                "example": false,
-                                "default": true
-                              },
-                              "per_title_encoding": {
-                                "type": "boolean",
-                                "example": true,
-                                "default": true
+                                "default": true,
+                                "examples": [
+                                  false
+                                ]
                               }
-                            }
+                            },
+                            "x-apidog-orders": [
+                              "format",
+                              "audio_codec",
+                              "video_codec",
+                              "thumbnail",
+                              "thumbnail_format",
+                              "mp4_access"
+                            ]
                           },
                           "created_at": {
                             "type": "integer",
-                            "example": 1636966321742,
-                            "default": 0
+                            "default": 0,
+                            "examples": [
+                              1636966321742
+                            ]
                           },
                           "updated_at": {
                             "type": "integer",
-                            "example": 1636966321742,
-                            "default": 0
+                            "default": 0,
+                            "examples": [
+                              1636966321742
+                            ]
                           }
-                        }
+                        },
+                        "x-apidog-orders": [
+                          "profile_id",
+                          "name",
+                          "transformations",
+                          "created_at",
+                          "updated_at"
+                        ]
                       }
                     },
                     "total_profile_count": {
                       "type": "integer",
-                      "example": 8,
-                      "default": 0
+                      "default": 0,
+                      "examples": [
+                        8
+                      ]
                     },
                     "current_offset": {
                       "type": "integer",
-                      "example": 8,
-                      "default": 0
+                      "default": 0,
+                      "examples": [
+                        8
+                      ]
                     },
                     "next_page_token": {
                       "type": "string",
@@ -7238,7 +7428,14 @@
                       "type": "integer",
                       "description": "Page size used for this response when it differs from the default."
                     }
-                  }
+                  },
+                  "x-apidog-orders": [
+                    "all_profiles",
+                    "total_profile_count",
+                    "current_offset",
+                    "next_page_token",
+                    "page_size"
+                  ]
                 }
               }
             }
@@ -7573,8 +7770,7 @@
                       }
                     },
                     "x-apidog-orders": [
-                      "subtitle_languages",
-                      "transcribe"
+                      "subtitle_languages"
                     ]
                   },
                   "transcribe": {
@@ -7585,10 +7781,6 @@
                   "mp4_access": {
                     "type": "boolean",
                     "description": "Creates `mp4` version for download purpose in case of `MPEG-DASH` or `HLS` delivery format. **Default: `false`**"
-                  },
-                  "per_title_encoding": {
-                    "type": "boolean",
-                    "description": "Gumlet analyzes each input video on a wide range of visual aspects. Based on the analysis, it chooses a unique set of transcoding options for processing the video. This ensures that the output video is of optimal size and best quality. **Default: `true`**"
                   },
                   "process_low_resolution_input": {
                     "type": "boolean",
@@ -7641,12 +7833,12 @@
                   "animated_gif",
                   "generate_subtitles",
                   "mp4_access",
-                  "per_title_encoding",
                   "process_low_resolution_input",
                   "audio_only",
                   "enable_drm",
                   "generate_chapters",
-                  "generate_description"
+                  "generate_description",
+                  "transcribe"
                 ]
               }
             }
@@ -7688,71 +7880,104 @@
                   "properties": {
                     "profile_id": {
                       "type": "string",
-                      "example": "61921fb10822a81d955d1730"
+                      "examples": [
+                        "61921fb10822a81d955d1730"
+                      ]
                     },
                     "name": {
                       "type": "string",
-                      "example": "Gumlet-Profile-2"
+                      "examples": [
+                        "Gumlet-Profile-2"
+                      ]
                     },
                     "transformations": {
                       "type": "object",
                       "properties": {
                         "resolution": {
                           "type": "string",
-                          "example": "240p,360p"
+                          "examples": [
+                            "240p,360p"
+                          ]
                         },
                         "format": {
                           "type": "string",
-                          "example": "hls"
+                          "examples": [
+                            "hls"
+                          ]
                         },
                         "audio_codec": {
                           "type": "array",
                           "items": {
                             "type": "string",
-                            "example": "aac"
+                            "examples": [
+                              "aac"
+                            ]
                           }
                         },
                         "video_codec": {
                           "type": "array",
                           "items": {
                             "type": "string",
-                            "example": "libx264"
+                            "examples": [
+                              "libx264"
+                            ]
                           }
                         },
                         "thumbnail": {
                           "type": "array",
                           "items": {
                             "type": "string",
-                            "example": "auto"
+                            "examples": [
+                              "auto"
+                            ]
                           }
                         },
                         "thumbnail_format": {
                           "type": "string",
-                          "example": "png"
+                          "examples": [
+                            "png"
+                          ]
                         },
                         "mp4_access": {
                           "type": "boolean",
-                          "example": false,
-                          "default": true
-                        },
-                        "per_title_encoding": {
-                          "type": "boolean",
-                          "example": true,
-                          "default": true
+                          "default": true,
+                          "examples": [
+                            false
+                          ]
                         }
-                      }
+                      },
+                      "x-apidog-orders": [
+                        "resolution",
+                        "format",
+                        "audio_codec",
+                        "video_codec",
+                        "thumbnail",
+                        "thumbnail_format",
+                        "mp4_access"
+                      ]
                     },
                     "created_at": {
                       "type": "integer",
-                      "example": 1636966321742,
-                      "default": 0
+                      "default": 0,
+                      "examples": [
+                        1636966321742
+                      ]
                     },
                     "updated_at": {
                       "type": "integer",
-                      "example": 1636975593082,
-                      "default": 0
+                      "default": 0,
+                      "examples": [
+                        1636975593082
+                      ]
                     }
-                  }
+                  },
+                  "x-apidog-orders": [
+                    "profile_id",
+                    "name",
+                    "transformations",
+                    "created_at",
+                    "updated_at"
+                  ]
                 }
               }
             }
@@ -7969,13 +8194,6 @@
                             false
                           ]
                         },
-                        "per_title_encoding": {
-                          "type": "boolean",
-                          "default": true,
-                          "examples": [
-                            true
-                          ]
-                        },
                         "resolution": {
                           "type": "string",
                           "examples": [
@@ -7994,7 +8212,6 @@
                         "thumbnail",
                         "thumbnail_format",
                         "mp4_access",
-                        "per_title_encoding",
                         "resolution",
                         "generate_chapters"
                       ]
