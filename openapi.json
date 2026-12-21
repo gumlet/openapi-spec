@@ -8894,7 +8894,7 @@
             "name": "workspace_id",
             "in": "query",
             "description": "Gumlet video workspace ID. Preferred. Provide one of `workspace_id` or the deprecated aliases below (same ID).",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string"
             }
